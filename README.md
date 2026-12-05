@@ -1,5 +1,16 @@
 # Netsa (ነፃ) Landing Page
 
+## Run locally
+
+Start the built-in Node.js web server from this directory:
+
+```sh
+node index.js
+```
+
+Then open `http://localhost:3000` in your browser. To use a different port, set
+the `PORT` environment variable before starting the server.
+
 Place your app build files inside the `downloads/` directory with the following names (or update the `href` links in `index.html`):
 
 - `downloads/netsa.apk` — Android application package
