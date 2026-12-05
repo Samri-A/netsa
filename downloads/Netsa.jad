@@ -1,0 +1,9 @@
+MIDlet-Name: NETSA
+MIDlet-Version: 1.1.0
+MIDlet-Vendor: Netsa Project
+MIDlet-1: NETSA, , net.netsa.NetsaMidlet
+MIDlet-Jar-URL: Netsa.jar
+MIDlet-Jar-Size: 16146
+MicroEdition-Profile: MIDP-2.0
+MicroEdition-Configuration: CLDC-1.1
+MIDlet-Permissions: javax.microedition.io.Connector.https
