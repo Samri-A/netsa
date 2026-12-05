@@ -21,48 +21,81 @@
     return "other";
   }
 
-  function applyDetectedDevice(device) {
-    var primaryBtn = document.getElementById("primary-download-btn");
-    var secondaryBtn = document.getElementById("secondary-download-btn");
-    var statusEl = document.getElementById("device-status");
+  var splitEl = document.getElementById("download-split");
+  var primaryBtn = document.getElementById("primary-download-btn");
+  var toggleBtn = document.getElementById("device-menu-toggle");
+  var menuEl = document.getElementById("device-menu");
+  var statusEl = document.getElementById("device-status");
 
-    if (!primaryBtn || !statusEl) {
-      return;
-    }
+  if (!splitEl || !primaryBtn || !toggleBtn || !menuEl || !statusEl) {
+    return;
+  }
 
-    if (device === "android") {
-      primaryBtn.href = "downloads/netsa.apk";
-      primaryBtn.setAttribute("download", "");
-      primaryBtn.textContent = "Download for Android (.apk)";
+  var menuItems = menuEl.querySelectorAll(".dropdown-item");
+  var detected = detectDevice();
+  var hasSelection = detected !== "other";
 
-      statusEl.innerHTML = "Detected device: <strong>Android</strong>";
-      statusEl.hidden = false;
-      return;
-    }
+  function setMenuOpen(isOpen) {
+    menuEl.hidden = !isOpen;
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+  }
 
-    if (device === "keypad") {
-      primaryBtn.href = "downloads/netsa.jad";
-      primaryBtn.setAttribute("download", "");
-      primaryBtn.textContent = "Download for Keypad (.jad)";
-
-      if (secondaryBtn) {
-        secondaryBtn.hidden = false;
+  function selectOption(deviceKey) {
+    for (var i = 0; i < menuItems.length; i++) {
+      var item = menuItems[i];
+      var match = item.getAttribute("data-device") === deviceKey;
+      if (match) {
+        primaryBtn.href = item.getAttribute("href");
+        primaryBtn.setAttribute("download", "");
+        primaryBtn.textContent = item.getAttribute("data-label");
+        item.setAttribute("aria-current", "true");
+        hasSelection = true;
+      } else {
+        item.removeAttribute("aria-current");
       }
-
-      statusEl.innerHTML = "Detected device: <strong>Keypad Phone</strong>";
-      statusEl.hidden = false;
-      return;
     }
+  }
 
-    primaryBtn.removeAttribute("download");
-    primaryBtn.href = "#top";
+  if (detected === "android") {
+    selectOption("android");
+    statusEl.innerHTML = "Detected device: <strong>Android</strong>";
+    statusEl.hidden = false;
+  } else if (detected === "keypad") {
+    selectOption("keypad");
+    statusEl.innerHTML = "Detected device: <strong>Keypad Phone</strong>";
+    statusEl.hidden = false;
+  } else {
     primaryBtn.addEventListener("click", function (event) {
-      event.preventDefault();
-      statusEl.textContent =
-        "Open this page on your Android or keypad phone to download Netsa.";
-      statusEl.hidden = false;
+      if (!hasSelection) {
+        event.preventDefault();
+        setMenuOpen(menuEl.hidden);
+      }
     });
   }
 
-  applyDetectedDevice(detectDevice());
+  toggleBtn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    setMenuOpen(menuEl.hidden);
+  });
+
+  for (var i = 0; i < menuItems.length; i++) {
+    menuItems[i].addEventListener("click", function () {
+      var deviceKey = this.getAttribute("data-device");
+      selectOption(deviceKey);
+      statusEl.hidden = true;
+      setMenuOpen(false);
+    });
+  }
+
+  document.addEventListener("click", function (event) {
+    if (!splitEl.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      setMenuOpen(false);
+    }
+  });
 })();

@@ -32,8 +32,46 @@
         <p class="hero-statement"><strong>Your safety. Your privacy. Your choice.</strong></p>
 
         <div class="hero-actions">
-          <a id="primary-download-btn" href="downloads/netsa.apk" download class="btn btn-primary">Download the App</a>
-          <a id="secondary-download-btn" href="downloads/netsa.jar" download class="btn btn-secondary" hidden>Download .jar</a>
+          <div class="download-split" id="download-split">
+            <a id="primary-download-btn" href="downloads/netsa.apk" download class="btn btn-primary download-main">
+              Download the App
+            </a>
+            <button
+              id="device-menu-toggle"
+              type="button"
+              class="btn btn-primary download-toggle"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="device-menu"
+              aria-label="Choose phone type"
+            >
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div id="device-menu" class="dropdown-menu" role="menu" hidden>
+              <a
+                href="downloads/netsa.apk"
+                download
+                class="dropdown-item"
+                role="menuitem"
+                data-device="android"
+                data-label="Download for Android (.apk)"
+              >
+                <span>Android</span>
+                <span class="dropdown-ext">.apk</span>
+              </a>
+              <a
+                href="downloads/netsa.jad"
+                download
+                class="dropdown-item"
+                role="menuitem"
+                data-device="keypad"
+                data-label="Download for Keypad (.jad)"
+              >
+                <span>Keypad Phone</span>
+                <span class="dropdown-ext">.jad</span>
+              </a>
+            </div>
+          </div>
         </div>
         <p id="device-status" class="device-status" hidden></p>
       </div>
