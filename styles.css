@@ -386,6 +386,7 @@ button:focus-visible {
 .freedom-illustration {
   display: block;
   width: min(100%, 480px);
+  height: auto;
   max-height: 570px;
   padding: 1.4rem 1.5rem 2.4rem;
   object-fit: contain;

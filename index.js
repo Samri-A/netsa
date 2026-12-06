@@ -11,6 +11,7 @@ const contentTypes = {
   ".jad": "text/vnd.sun.j2me.app-descriptor",
   ".jar": "application/java-archive",
   ".js": "text/javascript; charset=utf-8",
+  ".png": "image/png",
   ".svg": "image/svg+xml",
 };
 
@@ -40,7 +41,7 @@ const server = http.createServer((request, response) => {
   const isAsset =
     segments.length === 2 &&
     segments[0] === "assets" &&
-    segments[1].endsWith(".svg") &&
+    (segments[1].endsWith(".svg") || segments[1].endsWith(".png")) &&
     !segments[1].startsWith(".");
   const isDownload =
     segments.length === 2 &&
